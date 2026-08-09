@@ -1473,6 +1473,32 @@
               <input type="text" id="hash-sha512" readonly class="flex-1 bg-transparent text-teal-400 font-mono text-sm focus:outline-none cursor-copy truncate" value="cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e">
               <button class="copy-hash-btn text-gray-500 hover:text-white transition p-1 rounded hover:bg-gray-700" data-target="hash-sha512"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button>
             </div>
+            <div class="bg-gray-800/40 rounded-xl border border-gray-700/50 p-2 flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 hover:border-gray-600 transition-colors">
+              <span class="w-24 text-sm font-bold text-gray-400 uppercase tracking-widest">BLAKE3</span>
+              <input type="text" id="hash-blake3" readonly class="flex-1 bg-transparent text-teal-400 font-mono text-sm focus:outline-none cursor-copy truncate" value="af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262">
+              <button class="copy-hash-btn text-gray-500 hover:text-white transition p-1 rounded hover:bg-gray-700" data-target="hash-blake3"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button>
+            </div>
+          </div>
+
+          <!-- HMAC-SHA256 -->
+          <div class="mt-6 bg-gray-800/40 rounded-xl border border-gray-700/50 overflow-hidden">
+            <button id="hmac-toggle-btn" class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-800/60 transition-colors">
+              <span class="text-sm font-bold text-gray-300 uppercase tracking-widest flex items-center gap-2">
+                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                HMAC-SHA256
+              </span>
+              <svg id="hmac-toggle-icon" class="w-4 h-4 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="hmac-body" class="hidden px-4 pb-4 space-y-3 border-t border-gray-700/50 pt-3">
+              <div>
+                <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Secret Key</label>
+                <input type="text" id="hmac-secret" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500/50" placeholder="Enter secret key...">
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4">
+                <input type="text" id="hmac-output" readonly class="flex-1 bg-gray-900/50 border border-gray-800 rounded-lg px-3 py-2 text-teal-400 font-mono text-sm focus:outline-none cursor-copy truncate" placeholder="HMAC output will appear here...">
+                <button class="copy-hash-btn text-gray-500 hover:text-white transition p-1 rounded hover:bg-gray-700" data-target="hmac-output"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

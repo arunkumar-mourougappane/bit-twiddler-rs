@@ -7,6 +7,7 @@
     generateHashes: (text) => invoke('generate_hashes', { text }),
     hashFile: (filePath) => invoke('hash_file', { filePath }),
     stopFileWatch: () => invoke('stop_file_watch'),
+    computeHmac: (message, secret) => invoke('compute_hmac', { message, secret }),
     onFileHashUpdate: (callback) => listen('file-hash-update', (event) => callback(event.payload)),
     generateQR: (text) => invoke('generate_qr', { text }),
     renderMarkdown: (md) => invoke('render_markdown', { md }),

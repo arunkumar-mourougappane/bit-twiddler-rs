@@ -4,6 +4,13 @@
   const $hashSha1 = $('#hash-sha1');
   const $hashSha256 = $('#hash-sha256');
   const $hashSha512 = $('#hash-sha512');
+  const $hashBlake3 = $('#hash-blake3');
+
+  const $hmacToggleBtn = $('#hmac-toggle-btn');
+  const $hmacToggleIcon = $('#hmac-toggle-icon');
+  const $hmacBody = $('#hmac-body');
+  const $hmacSecret = $('#hmac-secret');
+  const $hmacOutput = $('#hmac-output');
 
   const $hashTabs = $('.hash-tab-btn');
   const $hashViews = $('.hash-view');
@@ -18,6 +25,7 @@
        $hashSha1.val("da39a3ee5e6b4b0d3255bfef95601890afd80709");
        $hashSha256.val("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
        $hashSha512.val("cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e");
+       $hashBlake3.val("af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262");
   };
 
   const setHashes = (hashes) => {
@@ -25,6 +33,7 @@
       $hashSha1.val(hashes.sha1);
       $hashSha256.val(hashes.sha256);
       $hashSha512.val(hashes.sha512);
+      $hashBlake3.val(hashes.blake3);
   };
 
   $hashTabs.on('click', function() {
@@ -119,6 +128,30 @@
   });
 
   $hashInput.on('input', updateHashes);
+
+  // --- HMAC-SHA256 ---
+  $hmacToggleBtn.on('click', () => {
+    $hmacBody.toggleClass('hidden');
+    $hmacToggleIcon.toggleClass('rotate-180');
+  });
+
+  const updateHmac = async () => {
+    const secret = $hmacSecret.val();
+    const message = $hashInput.val();
+    if (!secret || !message) {
+      $hmacOutput.val('');
+      return;
+    }
+    try {
+      $hmacOutput.val(await window.tauriApi.computeHmac(message, secret));
+    } catch (e) {
+      console.error(e);
+      $hmacOutput.val('');
+    }
+  };
+
+  $hmacSecret.on('input', updateHmac);
+  $hashInput.on('input', updateHmac);
 
   $('.copy-hash-btn').on('click', function() {
     const targetId = $(this).data('target');

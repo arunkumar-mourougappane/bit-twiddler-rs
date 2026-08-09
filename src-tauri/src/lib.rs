@@ -10,6 +10,7 @@ pub fn run() {
             crypto::generate_hashes,
             crypto::hash_file,
             crypto::stop_file_watch,
+            crypto::compute_hmac,
             qr::generate_qr,
             markdown::render_markdown,
             yaml::convert_yaml,

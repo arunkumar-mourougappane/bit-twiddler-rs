@@ -35,6 +35,8 @@ sha1 = "0.11"
 sha2 = "0.11"
 digest = "0.11"
 hex = "0.4"
+blake3 = "1"
+hmac = "0.13"
 
 # QR code - generate PNG as base64 data URL
 qrcode = "0.14"
