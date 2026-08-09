@@ -8,9 +8,9 @@ window.escHtml = (s) => String(s)
 window.copyToClipboard = async (text, $btnElement) => {
   try {
     await navigator.clipboard.writeText(text);
-    const originalText = $btnElement.text();
+    const originalHtml = $btnElement.html();
     $btnElement.text("Copied!");
-    setTimeout(() => { $btnElement.text(originalText); }, 1500);
+    setTimeout(() => { $btnElement.html(originalHtml); }, 1500);
   } catch (err) {
     console.error('Failed to copy', err);
   }
