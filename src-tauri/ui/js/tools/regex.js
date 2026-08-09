@@ -2,6 +2,75 @@
   // ============================================================
   let lastMatches = [];
 
+  const buildCaptures = (matches) => {
+    const $wrap = $('#regex-captures-wrap');
+    const $head = $('#regex-captures-head');
+    const $body = $('#regex-captures-body');
+
+    if (!matches.length) {
+      $wrap.addClass('hidden');
+      $head.html('');
+      $body.html('');
+      return;
+    }
+
+    const hasNamed = !!(matches[0].named && Object.keys(matches[0].named).length);
+    const groupCount = matches.reduce((max, m) => Math.max(max, m.groups.length), 0);
+
+    if (!hasNamed && groupCount === 0) {
+      $wrap.addClass('hidden');
+      $head.html('');
+      $body.html('');
+      return;
+    }
+
+    const columns = hasNamed
+      ? Object.keys(matches[0].named)
+      : Array.from({ length: groupCount }, (_, i) => `Group ${i + 1}`);
+
+    $head.html(`<tr>
+      <th class="px-3 py-2">#</th>
+      <th class="px-3 py-2">Full match</th>
+      ${columns.map(c => `<th class="px-3 py-2">${escHtml(c)}</th>`).join('')}
+    </tr>`);
+
+    $body.html(matches.map((m, i) => {
+      const cellVals = hasNamed ? columns.map(c => m.named[c]) : m.groups;
+      const cells = cellVals.map(v =>
+        `<td class="px-3 py-2 text-gray-300">${v === undefined ? '<span class="text-gray-600 italic">—</span>' : escHtml(String(v))}</td>`
+      ).join('');
+      return `<tr class="hover:bg-gray-800/40">
+        <td class="px-3 py-2 text-violet-400 font-bold">${i + 1}</td>
+        <td class="px-3 py-2 text-violet-300 truncate max-w-[200px]">${escHtml(m.value || '(empty)')}</td>
+        ${cells}
+      </tr>`;
+    }).join(''));
+
+    $wrap.removeClass('hidden');
+  };
+
+  const runReplace = () => {
+    const pattern = $('#regex-pattern').val();
+    const replacement = $('#regex-replacement').val();
+    const testStr = $('#regex-input').val();
+    const $out = $('#regex-replace-output');
+
+    if (!pattern) { $out.val(testStr); return; }
+
+    let flags = '';
+    if ($('#rflag-g').is(':checked')) flags += 'g';
+    if ($('#rflag-i').is(':checked')) flags += 'i';
+    if ($('#rflag-m').is(':checked')) flags += 'm';
+    if ($('#rflag-s').is(':checked')) flags += 's';
+
+    try {
+      const re = new RegExp(pattern, flags);
+      $out.val(testStr.replace(re, replacement));
+    } catch (e) {
+      $out.val('Error: ' + e.message);
+    }
+  };
+
   const runRegex = () => {
     const pattern  = $('#regex-pattern').val();
     const testStr  = $('#regex-input').val();
@@ -16,6 +85,7 @@
       $status.html('');
       $list.html('');
       lastMatches = [];
+      buildCaptures([]);
       return;
     }
 
@@ -35,6 +105,7 @@
       $count.text('');
       $list.html('');
       lastMatches = [];
+      buildCaptures([]);
       return;
     }
 
@@ -44,10 +115,11 @@
     const matches = [];
     let m;
     while ((m = globalRegex.exec(testStr)) !== null) {
-      matches.push({ index: m.index, value: m[0], groups: Array.from(m).slice(1) });
+      matches.push({ index: m.index, value: m[0], groups: Array.from(m).slice(1), named: m.groups || null });
       if (m[0].length === 0) globalRegex.lastIndex++; // avoid infinite loop on zero-width matches
     }
     lastMatches = matches;
+    buildCaptures(matches);
 
     // Build highlighted HTML
     let html = '', last = 0;
@@ -79,11 +151,27 @@
     }
   };
 
-  $('#regex-pattern, #regex-input').on('input', runRegex);
-  $('#rflag-g, #rflag-i, #rflag-m, #rflag-s').on('change', runRegex);
+  const runAll = () => { runRegex(); runReplace(); };
+
+  $('#regex-pattern, #regex-input').on('input', runAll);
+  $('#rflag-g, #rflag-i, #rflag-m, #rflag-s').on('change', runAll);
+  $('#regex-replacement').on('input', runReplace);
 
   $('#regex-copy-btn').on('click', function() {
     if (lastMatches.length) window.copyToClipboard(lastMatches.map(m => m.value).join('\n'), $(this));
+  });
+
+  $('#regex-replace-copy-btn').on('click', function() {
+    const text = $('#regex-replace-output').val();
+    if (text) window.copyToClipboard(text, $(this));
+  });
+
+  $('.regex-mode-btn').on('click', function() {
+    const mode = $(this).data('mode');
+    $('.regex-mode-btn').removeClass('active text-violet-400 border-violet-500').addClass('text-gray-500 border-transparent hover:text-gray-300');
+    $(this).addClass('active text-violet-400 border-violet-500').removeClass('text-gray-500 border-transparent hover:text-gray-300');
+    $('.regex-mode-view').addClass('hidden');
+    $('#regex-mode-' + mode).removeClass('hidden');
   });
 
   // ============================================================
