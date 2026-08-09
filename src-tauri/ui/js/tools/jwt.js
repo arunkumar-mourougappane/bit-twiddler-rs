@@ -1,5 +1,6 @@
   // --- JWT Decoder Logic ---
   const $jwtInput = $('#jwt-input');
+  window.attachToolHistory('#jwt-input', 'jwt');
   const $jwtStatus = $('#jwt-status');
   const $jwtOutHeader = $('#jwt-output-header');
   const $jwtOutPayload = $('#jwt-output-payload');

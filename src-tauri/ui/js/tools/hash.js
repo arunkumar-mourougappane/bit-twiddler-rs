@@ -1,5 +1,6 @@
   // --- Hash Generator Logic ---
   const $hashInput = $('#hash-input');
+  window.attachToolHistory('#hash-input', 'hash');
   const $hashMd5 = $('#hash-md5');
   const $hashSha1 = $('#hash-sha1');
   const $hashSha256 = $('#hash-sha256');

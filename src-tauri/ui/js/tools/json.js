@@ -1,5 +1,6 @@
   // --- JSON Formatter Logic ---
   const $jsonInput = $('#json-input');
+  window.attachToolHistory('#json-input', 'json');
   const $jsonStatus = $('#json-status');
   const $jsonTextOut = $('#json-output-text');
   const $jsonTreeOut = $('#json-output-tree');

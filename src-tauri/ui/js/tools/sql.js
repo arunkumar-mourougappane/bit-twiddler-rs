@@ -1,5 +1,6 @@
 $(document).ready(function() {
   const $input = $('#sql-input');
+  window.attachToolHistory('#sql-input', 'sql');
   const $output = $('#sql-output');
   const $dialect = $('#sql-dialect');
   const $error = $('#sql-error');
