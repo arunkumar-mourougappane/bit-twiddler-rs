@@ -51,6 +51,12 @@ $(document).ready(function() {
   $i.on('input', () => calcOhm('v'));
   $r.on('input', () => calcOhm('v'));
 
+  $('.divider-copy-btn').on('click', function() {
+    const $target = $('#' + $(this).data('from'));
+    const text = $target.is('input,textarea') ? $target.val() : $target.text();
+    if (text) window.copyToClipboard(text, $(this));
+  });
+
   // Initial
   calcDivider('vout');
   calcOhm('i');

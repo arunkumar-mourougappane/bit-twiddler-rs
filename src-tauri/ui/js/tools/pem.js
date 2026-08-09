@@ -41,4 +41,17 @@ $(document).ready(function() {
     $input.val('').focus();
     process();
   });
+
+  $('#pem-copy-btn').on('click', function() {
+    if ($details.hasClass('hidden')) return;
+    const text = [
+      'Type: ' + $('#pem-type-badge').text().trim(),
+      'Subject: ' + $('#pem-out-subject').text().trim(),
+      'Issuer: ' + $('#pem-out-issuer').text().trim(),
+      'Not Before: ' + $('#pem-out-start').text().trim(),
+      'Not After: ' + $('#pem-out-end').text().trim(),
+      'Serial Number: ' + $('#pem-out-serial').text().trim(),
+    ].join('\n');
+    window.copyToClipboard(text, $(this));
+  });
 });

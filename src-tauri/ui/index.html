@@ -616,13 +616,15 @@
         <div class="flex flex-col space-y-6 max-w-5xl">
           <!-- Main Output Display -->
           <div class="bg-gray-800/40 border border-gray-700/50 rounded-2xl p-6 backdrop-blur-sm shadow-xl flex flex-col md:flex-row items-center gap-6">
-             <div class="flex-1 w-full">
+             <div class="flex-1 w-full relative group">
                 <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Hexadecimal (0x)</label>
                 <input type="text" id="bits-out-hex" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-3xl text-emerald-400 font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/50" placeholder="0x0000000000000000">
+                <button class="bits-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-emerald-400" data-from="bits-out-hex" title="Copy"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
              </div>
-             <div class="md:w-64 w-full">
+             <div class="md:w-64 w-full relative group">
                 <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Decimal</label>
                 <input type="text" id="bits-out-dec" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-xl text-gray-300 font-mono focus:outline-none" placeholder="0">
+                <button class="bits-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-gray-300" data-from="bits-out-dec" title="Copy"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
              </div>
           </div>
 
@@ -645,17 +647,19 @@
 
           <!-- Bit Info -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-             <div class="bg-gray-900/40 border border-gray-800 rounded-xl p-4">
+             <div class="bg-gray-900/40 border border-gray-800 rounded-xl p-4 relative group">
                 <span class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Binary Representation</span>
-                <div id="bits-out-bin" class="text-[10px] font-mono text-gray-500 break-all leading-relaxed tracking-tighter"></div>
+                <div id="bits-out-bin" class="text-[10px] font-mono text-gray-500 break-all leading-relaxed tracking-tighter pr-6"></div>
+                <button class="bits-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-gray-300" data-from="bits-out-bin" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
              </div>
              <div class="bg-gray-900/40 border border-gray-800 rounded-xl p-4">
                 <span class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Bit Order</span>
                 <p class="text-xs text-gray-400">Top-Left: Bit 63 (MSB)<br>Bottom-Right: Bit 0 (LSB)</p>
              </div>
-             <div class="bg-gray-900/40 border border-gray-800 rounded-xl p-4">
+             <div class="bg-gray-900/40 border border-gray-800 rounded-xl p-4 relative group">
                 <span class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Code Snippet (C)</span>
-                <div id="bits-out-code" class="text-[10px] font-mono text-emerald-500 break-all">#define MASK 0x0ULL</div>
+                <div id="bits-out-code" class="text-[10px] font-mono text-emerald-500 break-all pr-6">#define MASK 0x0ULL</div>
+                <button class="bits-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-emerald-400" data-from="bits-out-code" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
              </div>
           </div>
         </div>
@@ -891,7 +895,7 @@
           <div class="flex flex-col h-full bg-gray-800/40 border border-gray-700/50 rounded-2xl overflow-hidden backdrop-blur-sm shadow-xl">
              <div class="px-5 py-3 border-b border-gray-700/50 bg-gray-800/50 flex justify-between items-center">
                 <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Unframed Data (Hex)</span>
-                <button id="cobs-encode-btn" class="bg-blue-600 text-white px-4 py-1.2 rounded-lg text-[10px] font-bold uppercase transition-all hover:bg-blue-500 active:scale-95">Encode ↓</button>
+                <button id="cobs-encode-btn" data-primary-action class="bg-blue-600 text-white px-4 py-1.2 rounded-lg text-[10px] font-bold uppercase transition-all hover:bg-blue-500 active:scale-95">Encode ↓</button>
              </div>
              <textarea id="cobs-input" class="flex-1 w-full bg-transparent border-none p-5 text-gray-200 font-mono text-sm focus:outline-none resize-none placeholder-gray-600 border-b border-gray-700/50" placeholder="e.g. 01 02 00 03 00"></textarea>
           </div>
@@ -900,7 +904,10 @@
           <div class="flex flex-col h-full bg-gray-800/40 border border-gray-700/50 rounded-2xl overflow-hidden backdrop-blur-sm shadow-xl">
              <div class="px-5 py-3 border-b border-gray-700/50 bg-gray-800/50 flex justify-between items-center">
                 <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">COBS Encoded (Hex)</span>
-                <button id="cobs-decode-btn" class="bg-emerald-600 text-white px-4 py-1.2 rounded-lg text-[10px] font-bold uppercase transition-all hover:bg-emerald-500 active:scale-95">Decode ↑</button>
+                <div class="flex items-center space-x-2">
+                  <button id="cobs-copy-btn" class="text-xs text-gray-500 hover:text-emerald-400 transition-colors py-1 px-2">Copy</button>
+                  <button id="cobs-decode-btn" class="bg-emerald-600 text-white px-4 py-1.2 rounded-lg text-[10px] font-bold uppercase transition-all hover:bg-emerald-500 active:scale-95">Decode ↑</button>
+                </div>
              </div>
              <textarea id="cobs-output" class="flex-1 w-full bg-transparent border-none p-5 text-emerald-400 font-mono text-sm focus:outline-none resize-none placeholder-gray-600" placeholder="e.g. 03 01 02 02 03 01 00"></textarea>
           </div>
@@ -932,18 +939,22 @@
                 <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50 shadow-inner flex flex-col justify-center items-center group hover:border-gray-500 transition-colors relative">
                    <label class="absolute top-3 left-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">HEX</label>
                    <span id="color-out-hex" class="font-mono text-lg text-gray-300"></span>
+                   <button class="color-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-gray-300" data-from="color-out-hex" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                 </div>
                 <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50 shadow-inner flex flex-col justify-center items-center group hover:border-blue-500/50 transition-colors relative">
                    <label class="absolute top-3 left-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">RGB</label>
                    <span id="color-out-rgb" class="font-mono text-lg text-blue-300"></span>
+                   <button class="color-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-blue-400" data-from="color-out-rgb" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                 </div>
                 <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50 shadow-inner flex flex-col justify-center items-center group hover:border-purple-500/50 transition-colors relative">
                    <label class="absolute top-3 left-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">HSL</label>
                    <span id="color-out-hsl" class="font-mono text-lg text-purple-300"></span>
+                   <button class="color-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-purple-400" data-from="color-out-hsl" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                 </div>
                 <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50 shadow-inner flex flex-col justify-center items-center group hover:border-pink-500/50 transition-colors relative">
                    <label class="absolute top-3 left-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">CMYK</label>
                    <span id="color-out-cmyk" class="font-mono text-lg text-pink-300"></span>
+                   <button class="color-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-pink-400" data-from="color-out-cmyk" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                 </div>
              </div>
           </div>
@@ -1034,7 +1045,10 @@
           <!-- Explanation Area -->
           <div class="bg-gray-800/40 border border-gray-700/50 rounded-2xl p-6 backdrop-blur-sm shadow-xl relative overflow-hidden">
              <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
-             <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">Human Readable Explanation</h3>
+             <div class="flex justify-between items-center mb-4">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest">Human Readable Explanation</h3>
+                <button id="cron-copy-btn" class="text-xs text-gray-500 hover:text-blue-400 transition-colors py-1 px-2">Copy</button>
+             </div>
              <div id="cron-explanation" class="text-xl text-gray-100 font-medium leading-relaxed">
                 Enter an expression above to see the schedule...
              </div>
@@ -1149,7 +1163,8 @@
                    <div class="relative group">
                       <label class="block text-[10px] font-bold text-rose-500/80 uppercase mb-2">Output Voltage (Vout)</label>
                       <input type="number" id="div-vout" value="2.5" step="0.1" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-lg text-rose-400 font-mono focus:outline-none transition-shadow group-hover:shadow-lg focus:ring-1 focus:ring-blue-500/30">
-                      <span class="absolute right-4 top-10 text-gray-600 text-xs font-bold">V</span>
+                      <span class="absolute right-9 top-10 text-gray-600 text-xs font-bold">V</span>
+                      <button class="divider-copy-btn absolute right-2.5 top-9 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-rose-400" data-from="div-vout" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                    </div>
                 </div>
 
@@ -1191,9 +1206,10 @@
                          <input type="number" id="ohm-r" value="250" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-blue-400 font-mono focus:outline-none">
                       </div>
                    </div>
-                   <div class="bg-gray-900/50 rounded-xl p-4 flex flex-col justify-center items-center text-center space-y-2">
+                   <div class="bg-gray-900/50 rounded-xl p-4 flex flex-col justify-center items-center text-center space-y-2 relative group">
                       <span class="text-[10px] font-bold text-gray-600 uppercase">Calculated Power</span>
                       <div id="ohm-p-out" class="text-3xl font-black text-white font-mono">100<small class="text-xs font-normal text-gray-500 ml-1">mW</small></div>
+                      <button class="divider-copy-btn absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-gray-300" data-from="ohm-p-out" title="Copy"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                    </div>
                 </div>
              </div>
@@ -1612,6 +1628,7 @@
                   <input type="text" id="jwt-search" class="bg-gray-900 border border-gray-700/80 rounded px-2.5 py-1 pl-8 text-xs text-gray-200 focus:outline-none focus:border-blue-500 w-36 focus:w-48 transition-all shadow-inner" placeholder="Search claims (Enter)">
                   <svg class="w-3.5 h-3.5 text-gray-500 absolute left-2.5 top-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </div>
+                <button id="jwt-copy-btn" class="bg-blue-600/20 hover:bg-blue-500/40 text-blue-400 border border-blue-500/40 rounded px-3 py-1.5 text-xs font-semibold transition shadow-sm">Copy Payload</button>
               </div>
             </div>
             
@@ -1707,7 +1724,7 @@
             </select>
           </div>
           <div class="bg-gray-800/40 border border-gray-700/50 rounded-xl p-4 flex items-center gap-3">
-            <button id="lorem-gen-btn" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">Generate</button>
+            <button id="lorem-gen-btn" data-primary-action class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">Generate</button>
             <button id="lorem-copy-btn" class="text-sm text-gray-400 hover:text-gray-200 font-semibold transition-colors px-3 py-2 bg-gray-800 rounded-lg hover:bg-gray-700">Copy</button>
           </div>
         </div>
@@ -1729,8 +1746,9 @@
             <textarea id="markdown-input" class="flex-1 w-full bg-transparent p-4 font-mono text-sm text-gray-200 resize-none focus:outline-none leading-relaxed" spellcheck="false" placeholder="# Hello World&#10;&#10;Write **bold**, _italic_, `code`, and more..."></textarea>
           </div>
           <div class="flex flex-col bg-gray-900/50 rounded-xl border border-gray-700 overflow-hidden">
-            <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40">
+            <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40 flex justify-between items-center">
               <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Preview</span>
+              <button id="markdown-copy-btn" class="text-xs text-gray-500 hover:text-gray-200 transition-colors py-1 px-2">Copy HTML</button>
             </div>
             <div id="markdown-preview" class="flex-1 p-5 overflow-y-auto md-preview text-sm"></div>
           </div>
@@ -1818,7 +1836,7 @@
           <div id="password-output" class="flex-1 font-mono text-lg text-green-300 break-all select-all min-h-7">—</div>
           <div class="flex gap-2 flex-shrink-0">
             <button id="password-copy" class="text-xs font-bold text-gray-400 hover:text-gray-200 bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-lg transition-colors">Copy</button>
-            <button id="password-gen" class="text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+            <button id="password-gen" data-primary-action class="text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
               Generate
             </button>
@@ -1906,8 +1924,11 @@
                    </div>
                 </div>
                 
-                <div id="pem-type-badge" class="inline-block px-3 py-1 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-lg text-[10px] font-bold uppercase">
-                   Certificate Block
+                <div class="flex items-center justify-between">
+                   <div id="pem-type-badge" class="inline-block px-3 py-1 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-lg text-[10px] font-bold uppercase">
+                      Certificate Block
+                   </div>
+                   <button id="pem-copy-btn" class="text-xs text-gray-500 hover:text-gray-200 transition-colors py-1 px-2">Copy Details</button>
                 </div>
              </div>
 
@@ -1988,15 +2009,17 @@
           <div class="flex flex-col space-y-6 flex-1">
              <div class="bg-gray-800/40 border border-gray-700/50 rounded-2xl p-6 backdrop-blur-sm shadow-xl">
                 <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Floating Point Value</label>
-                <div class="relative">
+                <div class="relative group">
                    <input type="number" id="q-input-float" value="3.14159" step="any" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-2xl text-violet-400 font-mono focus:outline-none focus:ring-1 focus:ring-violet-500/30">
+                   <button class="qformat-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-violet-400" data-from="q-input-float" title="Copy"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                 </div>
              </div>
 
              <div class="bg-emerald-500/5 border border-emerald-500/10 rounded-2xl p-6 backdrop-blur-sm shadow-xl">
                 <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Fixed Point (Raw Hex)</label>
-                <div class="relative">
+                <div class="relative group">
                    <input type="text" id="q-input-fixed" value="0x0003243F" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-2xl text-emerald-400 font-mono focus:outline-none focus:ring-1 focus:ring-emerald-500/30">
+                   <button class="qformat-copy-btn absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity text-gray-500 hover:text-emerald-400" data-from="q-input-fixed" title="Copy"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg></button>
                    <div id="q-bits-viz" class="flex gap-0.5 mt-3 h-1.5 rounded-full overflow-hidden bg-gray-800">
                       <!-- Visual bit split -->
                    </div>
@@ -2072,8 +2095,9 @@
           </div>
           <!-- Right: highlighted output + match list -->
           <div class="flex flex-col bg-gray-900/50 rounded-xl border border-gray-700 overflow-hidden">
-            <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40">
+            <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40 flex justify-between items-center">
               <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Match Highlights</span>
+              <button id="regex-copy-btn" class="text-xs text-gray-500 hover:text-violet-400 transition-colors py-1 px-2">Copy Matches</button>
             </div>
             <div id="regex-highlight" class="flex-1 p-4 font-mono text-sm leading-relaxed overflow-y-auto whitespace-pre-wrap break-all text-gray-400"></div>
             <div id="regex-match-list" class="border-t border-gray-800 max-h-32 overflow-y-auto space-y-1 p-2"></div>
@@ -2104,9 +2128,10 @@
              </div>
 
              <!-- Result Overlay -->
-             <div class="mt-12 text-center">
+             <div class="mt-12 text-center group relative">
                 <div id="resistor-out-value" class="text-5xl font-black text-white tracking-tight mb-2">1k Ω</div>
                 <div id="resistor-out-meta" class="text-gray-400 font-mono text-sm">±5% • 100ppm/K</div>
+                <button id="resistor-copy-btn" class="mt-2 text-xs text-gray-500 hover:text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity">Copy</button>
              </div>
           </div>
 
@@ -2382,6 +2407,14 @@
           <!-- Left Layout: Controls -->
           <div class="lg:col-span-4 flex flex-col bg-gray-800/40 p-6 rounded-xl border border-gray-700/50 shadow-inner">
              <div class="mb-6">
+                <label class="text-xs font-bold text-gray-400 uppercase tracking-widest block mb-2">Version</label>
+                <div class="flex bg-gray-900 rounded-lg p-1 border border-gray-700">
+                  <button id="uuid-version-v4" class="flex-1 px-3 py-1 text-xs font-bold rounded-md transition-all bg-blue-600 text-white shadow-sm">v4 (Random)</button>
+                  <button id="uuid-version-v7" class="flex-1 px-3 py-1 text-xs font-bold rounded-md transition-all text-gray-500 hover:text-gray-300">v7 (Sortable)</button>
+                </div>
+             </div>
+
+             <div class="mb-6">
                 <label class="text-xs font-bold text-gray-400 uppercase tracking-widest block mb-2">Quantity (1-1000)</label>
                 <input id="uuid-qty" type="number" min="1" max="1000" value="1" class="w-full bg-gray-900 border border-gray-700 focus:border-blue-500 rounded px-3 py-2 text-gray-200 focus:outline-none transition-colors font-mono">
              </div>
@@ -2406,7 +2439,7 @@
                 </label>
              </div>
 
-             <button id="uuid-generate-btn" class="mt-auto w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-blue-500/20 transition-all uppercase tracking-wider text-sm flex items-center justify-center gap-2">
+             <button id="uuid-generate-btn" data-primary-action class="mt-auto w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-blue-500/20 transition-all uppercase tracking-wider text-sm flex items-center justify-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                 Generate UUIDs
              </button>
@@ -2424,7 +2457,11 @@
                     Copy All
                 </button>
              </div>
-             
+
+             <div id="uuid-v7-timestamp" class="hidden px-4 py-2 text-xs text-gray-400 border-b border-gray-800 bg-gray-800/20 font-mono">
+                Embedded timestamp (first UUID): <span id="uuid-v7-timestamp-value" class="text-emerald-400"></span>
+             </div>
+
              <textarea id="uuid-output" class="flex-1 w-full bg-transparent p-4 font-mono text-sm text-green-400/90 resize-none focus:outline-none leading-relaxed tracking-wider" readonly spellcheck="false" placeholder="Waiting for generation..."></textarea>
           </div>
         </div>

@@ -27,11 +27,12 @@
     const base = rawVal * factors[fromIdx];
     $(`#${containerId}`).html(units.map((u, i) => {
       const val = base / factors[i];
+      const formatted = fmtNum(val);
       const isActive = u === fromUnit;
       const activeClasses = isActive ? `border-${accentClass}-500/40 bg-${accentClass}-500/10` : 'border-gray-700/50 hover:border-gray-500/30';
-      return `<div class="bg-gray-800/40 border rounded-xl px-4 py-3 transition-all ${activeClasses}">
+      return `<div class="unit-copy-btn bg-gray-800/40 border rounded-xl px-4 py-3 transition-all cursor-pointer ${activeClasses}" data-copy="${formatted}" title="Click to copy">
         <div class="text-[10px] font-bold text-gray-600 uppercase tracking-widest mb-1 ${isActive ? `text-${accentClass}-400` : ''}">${u}</div>
-        <div class="font-mono text-sm text-gray-200 break-all">${fmtNum(val)}</div>
+        <div class="font-mono text-sm text-gray-200 break-all">${formatted}</div>
       </div>`;
     }).join(''));
   };
@@ -57,6 +58,10 @@
   $('#unit-length-input, #unit-length-from').on('input change', updateLength);
   $('#unit-mass-input, #unit-mass-from').on('input change', updateMass);
   $('#unit-speed-input, #unit-speed-from').on('input change', updateSpeed);
+
+  $(document).on('click', '.unit-copy-btn', function() {
+    window.copyToClipboard($(this).data('copy').toString(), $(this).find('.font-mono'));
+  });
 
   // Initial load
   updateData();

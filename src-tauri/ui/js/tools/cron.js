@@ -54,6 +54,11 @@ $(document).ready(function() {
     process();
   });
 
+  $('#cron-copy-btn').on('click', function() {
+    const text = $explanation.text().trim();
+    if (text) window.copyToClipboard(text, $(this));
+  });
+
   // Initialize
   $input.val('0 9 * * 1-5');
   process();

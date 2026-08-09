@@ -13,4 +13,9 @@
     }, 120);
   });
 
+  $('#markdown-copy-btn').on('click', function() {
+    const html = $('#markdown-preview').html();
+    if (html) window.copyToClipboard(html, $(this));
+  });
+
   // ============================================================

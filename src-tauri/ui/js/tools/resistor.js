@@ -100,6 +100,11 @@ $(document).ready(function() {
     calculate();
   });
 
+  $('#resistor-copy-btn').on('click', function() {
+    const text = $outVal.text().trim();
+    if (text) window.copyToClipboard(text, $(this));
+  });
+
   $('.resistor-mode-btn').on('click', function() {
     $('.resistor-mode-btn').removeClass('bg-blue-600 text-white').addClass('text-gray-400 hover:text-gray-200');
     $(this).addClass('bg-blue-600 text-white').removeClass('text-gray-400 hover:text-gray-200');

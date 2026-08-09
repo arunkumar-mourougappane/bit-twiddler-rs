@@ -6,6 +6,9 @@
   const $jwtOutSignature = $('#jwt-output-signature');
   const $jwtSearch = $('#jwt-search');
   const $jwtClearBtn = $('#jwt-clear-btn');
+  const $jwtCopyBtn = $('#jwt-copy-btn');
+
+  let lastDecoded = null;
 
   $jwtClearBtn.on('click', function() {
       $jwtInput.val('').trigger('input');
@@ -56,14 +59,16 @@
       $jwtOutHeader.html('');
       $jwtOutPayload.html('');
       $jwtOutSignature.text('');
+      lastDecoded = null;
       return;
     }
 
     try {
       const decoded = decodeJWT(raw);
-      
+      lastDecoded = decoded;
+
       $jwtStatus.text("Valid Token").removeClass('bg-gray-800 text-gray-500 bg-red-500/20 text-red-400').addClass('bg-green-500/20 text-green-400');
-      
+
       // Hook into our robust JSON formatting structures (null key wraps the root map)
       $jwtOutHeader.html(createTreeNode(null, decoded.header, true));
       $jwtOutPayload.html(createTreeNode(null, decoded.payload, true));
@@ -74,7 +79,12 @@
       $jwtOutHeader.html('');
       $jwtOutPayload.html('');
       $jwtOutSignature.text('');
+      lastDecoded = null;
     }
   };
+
+  $jwtCopyBtn.on('click', function() {
+    if (lastDecoded) window.copyToClipboard(JSON.stringify(lastDecoded.payload, null, 2), $(this));
+  });
 
   $jwtInput.on('input', updateJWTUI);

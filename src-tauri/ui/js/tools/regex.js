@@ -1,5 +1,7 @@
   // REGEX TESTER
   // ============================================================
+  let lastMatches = [];
+
   const runRegex = () => {
     const pattern  = $('#regex-pattern').val();
     const testStr  = $('#regex-input').val();
@@ -13,6 +15,7 @@
       $count.text('');
       $status.html('');
       $list.html('');
+      lastMatches = [];
       return;
     }
 
@@ -31,6 +34,7 @@
       $hl.text(testStr || '');
       $count.text('');
       $list.html('');
+      lastMatches = [];
       return;
     }
 
@@ -43,6 +47,7 @@
       matches.push({ index: m.index, value: m[0], groups: Array.from(m).slice(1) });
       if (m[0].length === 0) globalRegex.lastIndex++; // avoid infinite loop on zero-width matches
     }
+    lastMatches = matches;
 
     // Build highlighted HTML
     let html = '', last = 0;
@@ -76,5 +81,9 @@
 
   $('#regex-pattern, #regex-input').on('input', runRegex);
   $('#rflag-g, #rflag-i, #rflag-m, #rflag-s').on('change', runRegex);
+
+  $('#regex-copy-btn').on('click', function() {
+    if (lastMatches.length) window.copyToClipboard(lastMatches.map(m => m.value).join('\n'), $(this));
+  });
 
   // ============================================================

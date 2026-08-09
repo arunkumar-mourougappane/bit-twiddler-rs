@@ -44,6 +44,11 @@ $(document).ready(function() {
   $inFloat.on('input', toFixed);
   $inFixed.on('input', toFloat);
 
+  $('.qformat-copy-btn').on('click', function() {
+    const text = $('#' + $(this).data('from')).val();
+    if (text) window.copyToClipboard(text, $(this));
+  });
+
   // Init
   updateInfo();
   toFixed();

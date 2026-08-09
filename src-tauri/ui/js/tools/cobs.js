@@ -79,4 +79,9 @@ $(document).ready(function() {
     if (bytes.length === 0) return;
     $input.val(bytesToHex(decode(bytes)));
   });
+
+  $('#cobs-copy-btn').on('click', function() {
+    const text = $output.val();
+    if (text) window.copyToClipboard(text, $(this));
+  });
 });

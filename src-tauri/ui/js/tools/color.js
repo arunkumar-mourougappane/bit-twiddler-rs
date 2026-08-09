@@ -95,3 +95,8 @@
           $colorOutCmyk.text(`cmyk(${c}%, ${m}%, ${y}%, ${k}%)`);
       }
   });
+
+  $('.color-copy-btn').on('click', function() {
+    const text = $('#' + $(this).data('from')).text();
+    if (text) window.copyToClipboard(text, $(this));
+  });

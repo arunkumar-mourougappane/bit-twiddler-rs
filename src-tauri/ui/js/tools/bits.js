@@ -71,6 +71,12 @@ $(document).ready(function() {
   $('#bits-set-all').on('click', () => { currentValue = 0xFFFFFFFFFFFFFFFFn; updateUI(); });
   $('#bits-invert').on('click', () => { currentValue = ~currentValue & 0xFFFFFFFFFFFFFFFFn; updateUI(); });
 
+  $('.bits-copy-btn').on('click', function() {
+    const $target = $('#' + $(this).data('from'));
+    const text = $target.is('input,textarea') ? $target.val() : $target.text();
+    if (text) window.copyToClipboard(text, $(this));
+  });
+
   // Initialize
   initGrid();
   updateUI();
