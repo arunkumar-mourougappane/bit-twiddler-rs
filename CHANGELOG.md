@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-08-10
+
+### Changed
+
+- **README** — reworked the Tools table to match the rebalanced sidebar (Security, Encoding, Data & Time, Binary & Numeric, Embedded & Circuits, Development, Content & Misc, Reference) and added the missing `Cmd`/`Ctrl`+`Enter` shortcut entry. No application changes.
+
 ## [0.2.0] - 2026-08-11
 
 ### Added
@@ -39,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of Bit Twiddler — a cross-platform developer toolbox built with Tauri v2.
 
-[Unreleased]: https://github.com/arunkumar-mourougappane/bit-twiddler-rs/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/arunkumar-mourougappane/bit-twiddler-rs/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/arunkumar-mourougappane/bit-twiddler-rs/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/arunkumar-mourougappane/bit-twiddler-rs/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/arunkumar-mourougappane/bit-twiddler-rs/releases/tag/v0.1.0

@@ -1,6 +1,6 @@
 {
   "productName": "Bit Twiddler",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "identifier": "com.arunkumar.bittwiddler",
   "build": {
     "frontendDist": "./ui"
