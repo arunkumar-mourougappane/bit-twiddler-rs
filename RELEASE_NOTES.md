@@ -1,3 +1,5 @@
+# Bit Twiddler v0.2.0 — 2026-08-11
+
 ## What's new
 
 ### New tools
