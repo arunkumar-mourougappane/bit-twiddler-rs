@@ -27,15 +27,18 @@ bit-twiddler
 
 ## Tools
 
+42 tools, grouped in the sidebar as:
+
 | Category | Tools |
 |---|---|
-| **Security & Encoding** | Base64, URL encode/decode, HTML entities, Hash (MD5/SHA-1/256/512), JWT decoder, PEM inspector, Password generator |
-| **Data Formats** | JSON formatter, YAML ↔ JSON converter, SQL formatter, HTML/XML beautifier |
-| **Date & Time** | Epoch converter, Unit converter, Cron expression parser |
-| **Networking** | CIDR calculator, HTTP status reference, MIME types |
-| **Low-Level / Embedded** | Bit manipulator & masks, Endian swapper, CRC calculator, C-array formatter, Q-format (fixed-point), COBS framing, Baud rate error, Resistor color codes, Integer type limits, Protocol reference |
-| **Development** | Regex tester, Diff viewer, QR code generator, Markdown preview, UUID generator |
-| **Text & Content** | Case converter, String utilities, Text transformer, Naming helper, Lorem Ipsum, Color picker |
+| **Security** | Hash (MD5/SHA-1/256/512/BLAKE3 + HMAC-SHA256), JWT decoder & signature verification, Password generator, PEM inspector, X.509 certificate inspector, Password hash (Bcrypt/Argon2id) |
+| **Encoding** | Base64, URL encode/decode, HTML entities, Image ↔ Base64 data URL |
+| **Data & Time** | JSON formatter, YAML ↔ JSON converter, SQL formatter, HTML/XML beautifier, Epoch converter, Unit converter |
+| **Binary & Numeric** | Bit manipulator & masks, CRC calculator, Endian swapper, C-array formatter, Integer type limits, Q-format (fixed-point), Protobuf/MessagePack inspector, CIDR calculator |
+| **Embedded & Circuits** | Resistor color codes, Voltage divider / Ohm's law, Baud rate error, COBS framing, Protocol reference |
+| **Development** | Regex tester (with captures table & replace mode), Diff viewer, Cron expression parser, QR code generator, Markdown preview |
+| **Content & Misc** | Lorem Ipsum, String inspector, Color converter (+ palette export & harmony), Case converter, Text transformer, Naming helper |
+| **Reference** | HTTP status codes, MIME types |
 
 ## Keyboard shortcuts
 
@@ -43,6 +46,7 @@ bit-twiddler
 |---|---|
 | `/` | Focus sidebar search |
 | `⌘ 1–9` / `Ctrl 1–9` | Jump to tool by position |
+| `⌘ Enter` / `Ctrl Enter` | Trigger the active tool's primary action |
 
 ## Building from source
 
