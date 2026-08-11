@@ -14,7 +14,8 @@ pub fn hash_password(
     match algorithm.as_str() {
         "bcrypt" => bcrypt::hash(&password, cost).map_err(|e| e.to_string()),
         "argon2id" => {
-            let params = Params::new(memory_kib, cost, parallelism, None).map_err(|e| e.to_string())?;
+            let params =
+                Params::new(memory_kib, cost, parallelism, None).map_err(|e| e.to_string())?;
             let argon2 = Argon2::new(Algorithm::Argon2id, Version::V0x13, params);
             let salt = SaltString::generate(&mut OsRng);
             argon2

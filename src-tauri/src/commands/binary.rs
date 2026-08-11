@@ -76,15 +76,16 @@ fn decode_fields(bytes: &[u8]) -> Result<Vec<ProtoField>, String> {
                 let len = read_varint(bytes, &mut pos)? as usize;
                 if pos + len > bytes.len() {
                     return Err(
-                        "Unexpected end of input while reading length-delimited field"
-                            .to_string(),
+                        "Unexpected end of input while reading length-delimited field".to_string(),
                     );
                 }
                 let slice = &bytes[pos..pos + len];
                 pos += len;
                 let text = std::str::from_utf8(slice)
                     .ok()
-                    .filter(|s| !s.is_empty() && s.chars().all(|c| !c.is_control() || c.is_whitespace()))
+                    .filter(|s| {
+                        !s.is_empty() && s.chars().all(|c| !c.is_control() || c.is_whitespace())
+                    })
                     .map(|s| s.to_string());
                 let nested = decode_fields(slice).ok().filter(|f| !f.is_empty());
                 ProtoValue::Bytes {

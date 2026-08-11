@@ -11,8 +11,12 @@ pub fn verify_jwt(token: String, secret_or_pem: String) -> Result<bool, String> 
         Algorithm::HS256 | Algorithm::HS384 | Algorithm::HS512 => {
             DecodingKey::from_secret(secret_or_pem.as_bytes())
         }
-        Algorithm::RS256 | Algorithm::RS384 | Algorithm::RS512 | Algorithm::PS256
-        | Algorithm::PS384 | Algorithm::PS512 => {
+        Algorithm::RS256
+        | Algorithm::RS384
+        | Algorithm::RS512
+        | Algorithm::PS256
+        | Algorithm::PS384
+        | Algorithm::PS512 => {
             DecodingKey::from_rsa_pem(secret_or_pem.as_bytes()).map_err(|e| e.to_string())?
         }
         Algorithm::ES256 | Algorithm::ES384 => {
