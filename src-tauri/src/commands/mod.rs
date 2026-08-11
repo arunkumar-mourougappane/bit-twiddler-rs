@@ -1,7 +1,12 @@
+pub mod binary;
+pub mod cert;
 pub mod cron;
 pub mod crypto;
 pub mod dialog;
+pub mod image_b64;
+pub mod jwt;
 pub mod markdown;
+pub mod password_hash;
 pub mod qr;
 pub mod sql;
 pub mod yaml;

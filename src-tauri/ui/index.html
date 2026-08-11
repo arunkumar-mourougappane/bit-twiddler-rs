@@ -88,6 +88,30 @@
                 </div>
               </a>
             </li>
+            <li>
+              <a href="#" data-target="cert-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                  <span class="hidden md:inline text-sm">Cert Inspector</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-target="pwhash-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path></svg>
+                  <span class="hidden md:inline text-sm">Password Hash</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-target="imgb64-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span class="hidden md:inline text-sm">Image to Base64</span>
+                </div>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -254,6 +278,14 @@
                 <div class="flex items-center justify-center md:justify-start md:space-x-3">
                   <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7c-2 0-3 1-3 3zm4 4h8m-8 4h8"></path></svg>
                   <span class="hidden md:inline text-sm">COBS Framing</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-target="binary-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                  <span class="hidden md:inline text-sm">Binary Inspector</span>
                 </div>
               </a>
             </li>
@@ -509,6 +541,57 @@
               <button id="b64-copy-encoded" class="text-xs text-gray-500 hover:text-white transition">Copy</button>
             </div>
             <textarea id="base64-encoded" class="flex-1 bg-transparent p-3 text-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 rounded-b-lg transition-all resize-none font-mono text-sm" placeholder="Base64 output will appear here..."></textarea>
+          </div>
+        </div>
+      </section>
+<!-- Image to Base64 Tool -->
+      <section id="imgb64-tool" class="tool-section hidden animate-fade-in">
+        <header class="mb-6">
+          <h2 class="text-3xl font-bold text-white mb-2">Image to Base64</h2>
+          <p class="text-gray-400">Convert an image file to a data: URL, or paste one back in to preview it.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left: file picker + preview -->
+          <div class="flex flex-col space-y-4">
+            <div class="bg-gray-800/30 rounded-xl border-2 border-dashed border-gray-700 hover:border-blue-500/50 transition-colors p-6 flex flex-col items-center justify-center relative shadow-inner group">
+              <input type="file" id="imgb64-file-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+              <svg class="w-8 h-8 text-gray-500 mb-3 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              <p class="text-gray-300 font-medium mb-1 group-hover:text-white transition-colors"><span class="text-blue-400">Click to browse</span> for an image</p>
+              <p id="imgb64-file-name" class="text-xs text-gray-500 mt-1 truncate max-w-full px-4 text-center"></p>
+            </div>
+
+            <div class="bg-gray-800/40 rounded-xl border border-gray-700/50 p-4 flex items-center justify-center min-h-[180px]">
+              <img id="imgb64-preview" class="hidden max-h-48 max-w-full object-contain rounded-lg shadow-lg" alt="Preview">
+              <span id="imgb64-preview-placeholder" class="text-xs text-gray-600 uppercase tracking-widest font-bold">No image loaded</span>
+            </div>
+
+            <div id="imgb64-meta" class="hidden grid grid-cols-3 gap-3 text-center">
+              <div class="bg-gray-800/40 rounded-lg p-3 border border-gray-700/50">
+                <div class="text-[10px] font-bold text-gray-500 uppercase mb-1">MIME</div>
+                <div id="imgb64-meta-mime" class="text-sm font-mono text-blue-300 truncate"></div>
+              </div>
+              <div class="bg-gray-800/40 rounded-lg p-3 border border-gray-700/50">
+                <div class="text-[10px] font-bold text-gray-500 uppercase mb-1">Original</div>
+                <div id="imgb64-meta-size" class="text-sm font-mono text-emerald-300"></div>
+              </div>
+              <div class="bg-gray-800/40 rounded-lg p-3 border border-gray-700/50">
+                <div class="text-[10px] font-bold text-gray-500 uppercase mb-1">Base64</div>
+                <div id="imgb64-meta-b64len" class="text-sm font-mono text-amber-300"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: data URL output -->
+          <div class="flex flex-col bg-gray-900/50 rounded-xl border border-gray-700 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40 flex justify-between items-center">
+              <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Data URL</span>
+              <div class="flex items-center gap-2">
+                <button id="imgb64-clear-btn" class="text-xs text-gray-500 hover:text-rose-400 transition-colors py-1 px-2">Clear</button>
+                <button id="imgb64-copy-btn" class="text-xs text-gray-500 hover:text-blue-400 transition-colors py-1 px-2">Copy</button>
+              </div>
+            </div>
+            <textarea id="imgb64-output" class="flex-1 w-full min-h-[300px] bg-transparent p-4 font-mono text-xs text-gray-300 resize-none focus:outline-none leading-relaxed break-all" spellcheck="false" placeholder="Paste an existing data: URL here to preview it, or pick an image on the left..."></textarea>
           </div>
         </div>
       </section>
@@ -910,6 +993,43 @@
                 </div>
              </div>
              <textarea id="cobs-output" class="flex-1 w-full bg-transparent border-none p-5 text-emerald-400 font-mono text-sm focus:outline-none resize-none placeholder-gray-600" placeholder="e.g. 03 01 02 02 03 01 00"></textarea>
+          </div>
+        </div>
+      </section>
+
+<!-- Binary (Protobuf / MessagePack) Inspector Tool -->
+      <section id="binary-tool" class="tool-section hidden animate-fade-in">
+        <header class="mb-4">
+          <h2 class="text-3xl font-bold text-white mb-2">Binary Inspector</h2>
+          <p class="text-gray-400">Decode Protobuf wire format or MessagePack from raw bytes — no schema needed.</p>
+        </header>
+
+        <div class="flex space-x-4 border-b border-gray-800 mb-4">
+          <button class="binary-mode-btn active text-blue-400 font-bold border-b-2 border-blue-500 px-1 pb-2 transition-colors" data-mode="protobuf">Protobuf</button>
+          <button class="binary-mode-btn text-gray-500 font-bold border-b-2 border-transparent hover:text-gray-300 px-1 pb-2 transition-colors" data-mode="msgpack">MessagePack</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 h-[500px] transition-all">
+          <!-- Left: hex input -->
+          <div class="flex flex-col bg-gray-800/30 rounded-xl border border-gray-700 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40 flex justify-between items-center">
+              <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Hex Bytes</span>
+              <div class="flex items-center gap-2">
+                <button id="binary-file-btn" class="text-xs text-gray-500 hover:text-blue-400 transition-colors py-1 px-2">Open File</button>
+                <button id="binary-clear-btn" class="text-xs text-gray-500 hover:text-rose-400 transition-colors py-1 px-2">Clear</button>
+              </div>
+            </div>
+            <textarea id="binary-input" class="flex-1 w-full bg-transparent p-4 font-mono text-sm text-gray-200 resize-none focus:outline-none leading-relaxed" spellcheck="false" placeholder="e.g. 08 96 01 12 07 74 65 73 74 69 6e 67"></textarea>
+            <div id="binary-error" class="hidden px-4 py-2 text-xs text-rose-400 border-t border-gray-800 bg-rose-500/10"></div>
+          </div>
+
+          <!-- Right: decoded output -->
+          <div class="flex flex-col bg-gray-900/50 rounded-xl border border-gray-700 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40 flex justify-between items-center">
+              <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Decoded</span>
+              <button id="binary-copy-btn" class="text-xs text-gray-500 hover:text-blue-400 transition-colors py-1 px-2">Copy JSON</button>
+            </div>
+            <div id="binary-output" class="flex-1 p-4 font-mono text-xs text-gray-300 overflow-auto leading-relaxed"></div>
           </div>
         </div>
       </section>
@@ -1687,7 +1807,10 @@
                    <div id="jwt-output-header" class="font-mono text-[13px] text-gray-200 space-y-1"></div>
                 </div>
                 <div class="mb-4">
-                   <h3 class="text-xs font-bold text-pink-500/80 uppercase tracking-widest mb-2 border-b border-gray-800 pb-1">Payload</h3>
+                   <h3 class="text-xs font-bold text-pink-500/80 uppercase tracking-widest mb-2 border-b border-gray-800 pb-1 flex items-center justify-between">
+                      <span>Payload</span>
+                      <span id="jwt-exp-badge" class="hidden text-[10px] font-mono normal-case tracking-normal"></span>
+                   </h3>
                    <div id="jwt-output-payload" class="font-mono text-[13px] text-gray-200 space-y-1"></div>
                 </div>
                 <div>
@@ -1696,6 +1819,18 @@
                 </div>
             </div>
           </div>
+        </div>
+
+        <!-- Signature Verification -->
+        <div class="mt-4 bg-gray-800/40 border border-gray-700/50 rounded-2xl p-5">
+           <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Verify Signature <span id="jwt-verify-alg" class="text-gray-600 normal-case font-normal"></span></h3>
+              <div id="jwt-verify-result" class="hidden text-xs font-bold px-3 py-1 rounded-lg"></div>
+           </div>
+           <div class="flex flex-col sm:flex-row gap-3">
+              <textarea id="jwt-verify-key" class="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500/40 resize-none h-16" placeholder="HMAC secret (HS256/384/512), or PEM public key for RS/PS/ES/EdDSA tokens..." spellcheck="false"></textarea>
+              <button id="jwt-verify-btn" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 rounded-xl text-sm uppercase tracking-wider transition-all whitespace-nowrap">Verify</button>
+           </div>
         </div>
       </section>
 <!-- Integer Limits Reference Tool -->
@@ -1923,6 +2058,83 @@
           </div>
         </div>
       </section>
+<!-- Password Hash (Bcrypt / Argon2id) Tool -->
+      <section id="pwhash-tool" class="tool-section hidden animate-fade-in">
+        <header class="mb-6">
+          <h2 class="text-3xl font-bold text-white mb-2">Password Hash</h2>
+          <p class="text-gray-400">Hash passwords with Bcrypt or Argon2id, or verify a password against an existing hash.</p>
+        </header>
+
+        <div class="flex space-x-4 border-b border-gray-800 mb-6">
+          <button class="pwhash-mode-btn active text-blue-400 font-bold border-b-2 border-blue-500 px-1 pb-2 transition-colors" data-mode="hash">Hash</button>
+          <button class="pwhash-mode-btn text-gray-500 font-bold border-b-2 border-transparent hover:text-gray-300 px-1 pb-2 transition-colors" data-mode="verify">Verify</button>
+        </div>
+
+        <!-- Hash Panel -->
+        <div id="pwhash-mode-hash" class="pwhash-mode-view space-y-6 max-w-3xl">
+          <div class="bg-gray-800/40 border border-gray-700/50 rounded-2xl p-6 backdrop-blur-sm shadow-xl space-y-4">
+             <div>
+                <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Plaintext Password</label>
+                <input type="text" id="pwhash-input" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-gray-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500/40" placeholder="Enter a password to hash..." spellcheck="false" autocomplete="off">
+             </div>
+
+             <div class="flex items-center gap-4">
+                <div class="flex bg-gray-900 rounded-lg p-1 border border-gray-700">
+                   <button id="pwhash-algo-bcrypt" class="px-3 py-1.5 text-xs font-bold rounded-md transition-all bg-blue-600 text-white">Bcrypt</button>
+                   <button id="pwhash-algo-argon2" class="px-3 py-1.5 text-xs font-bold rounded-md transition-all text-gray-500 hover:text-gray-300">Argon2id</button>
+                </div>
+                <button id="pwhash-advanced-toggle" class="text-xs text-gray-500 hover:text-gray-300 transition-colors ml-auto">Advanced &#9662;</button>
+             </div>
+
+             <div id="pwhash-advanced" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-gray-800">
+                <div id="pwhash-bcrypt-params">
+                   <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Bcrypt Cost (4-31)</label>
+                   <input type="number" id="pwhash-bcrypt-cost" value="12" min="4" max="31" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-gray-200 focus:outline-none">
+                </div>
+                <div id="pwhash-argon2-params-1" class="hidden">
+                   <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Argon2 Memory (KiB)</label>
+                   <input type="number" id="pwhash-argon2-memory" value="65536" min="8" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-gray-200 focus:outline-none">
+                </div>
+                <div id="pwhash-argon2-params-2" class="hidden">
+                   <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Argon2 Iterations</label>
+                   <input type="number" id="pwhash-argon2-iterations" value="3" min="1" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-gray-200 focus:outline-none">
+                </div>
+                <div id="pwhash-argon2-params-3" class="hidden">
+                   <label class="block text-[10px] font-bold text-gray-600 uppercase mb-1">Argon2 Parallelism</label>
+                   <input type="number" id="pwhash-argon2-parallelism" value="1" min="1" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-gray-200 focus:outline-none">
+                </div>
+             </div>
+
+             <button id="pwhash-generate-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-blue-500/20 transition-all uppercase tracking-wider text-sm">Generate Hash</button>
+          </div>
+
+          <div class="bg-gray-900/50 rounded-xl border border-gray-700 overflow-hidden">
+             <div class="px-4 py-2.5 border-b border-gray-800 bg-gray-800/40 flex justify-between items-center">
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Hash Output</span>
+                <button id="pwhash-copy-btn" class="text-xs text-gray-500 hover:text-blue-400 transition-colors py-1 px-2">Copy</button>
+             </div>
+             <textarea id="pwhash-output" readonly class="w-full h-20 bg-transparent p-4 font-mono text-sm text-emerald-300 resize-none focus:outline-none break-all" placeholder="Hash will appear here..."></textarea>
+          </div>
+          <div id="pwhash-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-4 py-2"></div>
+        </div>
+
+        <!-- Verify Panel -->
+        <div id="pwhash-mode-verify" class="pwhash-mode-view hidden space-y-6 max-w-3xl">
+          <div class="bg-gray-800/40 border border-gray-700/50 rounded-2xl p-6 backdrop-blur-sm shadow-xl space-y-4">
+             <div>
+                <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Plaintext Password</label>
+                <input type="text" id="pwverify-password" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-gray-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500/40" placeholder="Enter the password to check..." spellcheck="false" autocomplete="off">
+             </div>
+             <div>
+                <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Existing Hash</label>
+                <textarea id="pwverify-hash" class="w-full h-20 bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-gray-200 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-blue-500/40 resize-none" placeholder="$2b$12$... or $argon2id$..." spellcheck="false"></textarea>
+             </div>
+             <button id="pwverify-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:shadow-blue-500/20 transition-all uppercase tracking-wider text-sm">Verify</button>
+          </div>
+
+          <div id="pwverify-result" class="hidden rounded-xl border p-6 text-center font-bold text-lg"></div>
+        </div>
+      </section>
 <!-- PEM / Certificate Inspector Tool -->
       <section id="pem-tool" class="tool-section hidden animate-fade-in">
         <header class="mb-6">
@@ -1984,6 +2196,94 @@
              <!-- Error Tip -->
              <div id="pem-error" class="hidden absolute top-4 left-4 right-4 bg-rose-500/90 text-white px-4 py-2 rounded-xl text-xs font-bold text-center animate-slide-up">
                 Invalid PEM block or unsupported format.
+             </div>
+          </div>
+        </div>
+      </section>
+
+<!-- X.509 Certificate Inspector Tool -->
+      <section id="cert-tool" class="tool-section hidden animate-fade-in">
+        <header class="mb-6">
+          <h2 class="text-3xl font-bold text-white mb-2">X.509 Certificate Inspector</h2>
+          <p class="text-gray-400">Parse a PEM-encoded certificate and inspect its fields, like <code>openssl x509 -text</code>.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[calc(100vh-280px)] min-h-[500px]">
+          <!-- Input Pane -->
+          <div class="flex flex-col h-full bg-gray-800/40 border border-gray-700/50 rounded-2xl overflow-hidden backdrop-blur-sm shadow-xl">
+             <div class="px-5 py-3 border-b border-gray-700/50 bg-gray-800/50 flex justify-between items-center">
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Certificate (PEM)</span>
+                <div class="flex items-center gap-2">
+                  <button id="cert-file-btn" class="text-xs text-gray-500 hover:text-blue-400 transition-colors py-1 px-2">Open File</button>
+                  <button id="cert-clear-btn" class="text-xs text-gray-500 hover:text-rose-400 transition-colors py-1 px-2">Clear</button>
+                </div>
+             </div>
+             <textarea id="cert-input" class="flex-1 w-full bg-transparent border-none p-5 text-gray-200 font-mono text-xs focus:outline-none resize-none placeholder-gray-600" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"></textarea>
+          </div>
+
+          <!-- Output Pane -->
+          <div class="flex flex-col h-full bg-gray-800/40 border border-gray-700/50 rounded-2xl overflow-hidden backdrop-blur-sm shadow-xl relative group p-6 overflow-y-auto custom-scrollbar">
+             <div id="cert-empty-state" class="flex flex-col items-center justify-center h-full text-gray-600 space-y-4 text-center">
+                <svg class="w-12 h-12 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                <p>Paste a certificate to inspect it.</p>
+             </div>
+
+             <div id="cert-details" class="hidden space-y-4">
+                <div id="cert-expired-badge" class="hidden px-3 py-2 bg-rose-500/20 border border-rose-500/40 rounded-lg text-rose-400 text-xs font-bold uppercase tracking-widest text-center">⚠ Expired</div>
+
+                <div class="border-b border-gray-700/50 pb-2">
+                   <span class="block text-[10px] font-bold text-blue-400 uppercase mb-1">Subject</span>
+                   <div id="cert-out-subject" class="text-sm text-gray-100 font-mono break-all"></div>
+                </div>
+                <div class="border-b border-gray-700/50 pb-2">
+                   <span class="block text-[10px] font-bold text-blue-400 uppercase mb-1">Issuer</span>
+                   <div id="cert-out-issuer" class="text-sm text-gray-100 font-mono break-all"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                   <div class="border-b border-gray-700/50 pb-2">
+                      <span class="block text-[10px] font-bold text-emerald-400 uppercase mb-1">Valid From</span>
+                      <div id="cert-out-not-before" class="text-xs text-gray-300 font-mono"></div>
+                   </div>
+                   <div class="border-b border-gray-700/50 pb-2">
+                      <span class="block text-[10px] font-bold text-rose-400 uppercase mb-1">Valid Until</span>
+                      <div id="cert-out-not-after" class="text-xs text-gray-300 font-mono"></div>
+                   </div>
+                </div>
+                <div class="border-b border-gray-700/50 pb-2">
+                   <span class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Serial Number</span>
+                   <div id="cert-out-serial" class="text-xs text-gray-400 font-mono break-all"></div>
+                </div>
+                <div class="border-b border-gray-700/50 pb-2">
+                   <span class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Subject Alternative Names</span>
+                   <div id="cert-out-san" class="text-xs text-gray-300 font-mono break-all"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                   <div class="border-b border-gray-700/50 pb-2">
+                      <span class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Key Algorithm</span>
+                      <div id="cert-out-key-alg" class="text-xs text-gray-300 font-mono"></div>
+                   </div>
+                   <div class="border-b border-gray-700/50 pb-2">
+                      <span class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Signature Algorithm</span>
+                      <div id="cert-out-sig-alg" class="text-xs text-gray-300 font-mono"></div>
+                   </div>
+                </div>
+                <div class="border-b border-gray-700/50 pb-2">
+                   <span class="block text-[10px] font-bold text-gray-500 uppercase mb-1">SHA-256 Fingerprint</span>
+                   <div id="cert-out-sha256" class="text-[11px] text-gray-400 font-mono break-all"></div>
+                </div>
+                <div class="border-b border-gray-700/50 pb-2">
+                   <span class="block text-[10px] font-bold text-gray-500 uppercase mb-1">SHA-1 Fingerprint</span>
+                   <div id="cert-out-sha1" class="text-[11px] text-gray-400 font-mono break-all"></div>
+                </div>
+                <div class="flex items-center gap-3">
+                   <div id="cert-out-ca-badge" class="px-3 py-1 bg-gray-700/40 text-gray-400 border border-gray-600/40 rounded-lg text-[10px] font-bold uppercase">Is CA: No</div>
+                   <button id="cert-copy-btn" class="text-xs text-gray-500 hover:text-gray-200 transition-colors py-1 px-2 ml-auto">Copy Details</button>
+                </div>
+             </div>
+
+             <!-- Error Tip -->
+             <div id="cert-error" class="hidden absolute top-4 left-4 right-4 bg-rose-500/90 text-white px-4 py-2 rounded-xl text-xs font-bold text-center animate-slide-up">
+                Invalid certificate or unsupported format.
              </div>
           </div>
         </div>
@@ -2609,6 +2909,7 @@
   <script src="js/core/theme.js"></script>
   <script src="js/tools/base.js"></script>
   <script src="js/tools/base64.js"></script>
+  <script src="js/tools/imgb64.js"></script>
   <script src="js/tools/hash.js"></script>
   <script src="js/tools/epoch.js"></script>
   <script src="js/tools/json.js"></script>
@@ -2621,6 +2922,7 @@
   <script src="js/tools/lorem.js"></script>
   <script src="js/tools/string.js"></script>
   <script src="js/tools/password.js"></script>
+  <script src="js/tools/pwhash.js"></script>
   <script src="js/tools/markdown.js"></script>
   <script src="js/tools/unit.js"></script>
   <script src="js/tools/yaml.js"></script>
@@ -2636,6 +2938,7 @@
   <script src="js/tools/mime.js"></script>
   <script src="js/tools/naming.js"></script>
   <script src="js/tools/pem.js"></script>
+  <script src="js/tools/cert.js"></script>
   <script src="js/tools/bits.js"></script>
   <script src="js/tools/crc.js"></script>
   <script src="js/tools/endian.js"></script>
@@ -2646,6 +2949,7 @@
   <script src="js/tools/baud.js"></script>
   <script src="js/tools/qformat.js"></script>
   <script src="js/tools/cobs.js"></script>
+  <script src="js/tools/binary.js"></script>
   <script src="js/tools/protocols.js"></script>
   <script src="js/sidebar-logic.js"></script>
   <script>

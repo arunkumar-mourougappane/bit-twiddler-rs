@@ -8,3 +8,8 @@ pub async fn open_file_dialog(app_handle: tauri::AppHandle) -> Option<String> {
     });
     rx.await.ok().flatten().map(|p| p.to_string())
 }
+
+#[tauri::command]
+pub fn read_text_file(path: String) -> Result<String, String> {
+    std::fs::read_to_string(&path).map_err(|e| e.to_string())
+}
