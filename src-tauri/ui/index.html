@@ -27,19 +27,11 @@
     <nav class="flex-1 overflow-y-auto pt-2 pb-8 custom-scrollbar">
       <div class="category-group px-3 mb-2" data-category="security">
         <button class="category-header w-full flex items-center justify-between px-4 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] hover:text-gray-300 transition-colors group">
-          <span>Security & Encoding</span>
+          <span>Security</span>
           <svg class="w-3 h-3 transform transition-transform duration-200 opacity-0 group-hover:opacity-100 md:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
         </button>
         <div class="category-content">
           <ul class="space-y-1 mt-1">
-            <li>
-              <a href="#" data-target="base64-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 bg-blue-600/10 text-blue-400 font-medium border border-blue-500/20 shadow-sm">
-                <div class="flex items-center justify-center md:justify-start md:space-x-3">
-                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                  <span class="hidden md:inline text-sm">Base64</span>
-                </div>
-              </a>
-            </li>
             <li>
               <a href="#" data-target="hash-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
                 <div class="flex items-center justify-center md:justify-start md:space-x-3">
@@ -73,22 +65,6 @@
               </a>
             </li>
             <li>
-              <a href="#" data-target="url-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
-                <div class="flex items-center justify-center md:justify-start md:space-x-3">
-                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-                  <span class="hidden md:inline text-sm">URL Tools</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="#" data-target="entities-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
-                <div class="flex items-center justify-center md:justify-start md:space-x-3">
-                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                  <span class="hidden md:inline text-sm">Entities</span>
-                </div>
-              </a>
-            </li>
-            <li>
               <a href="#" data-target="cert-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
                 <div class="flex items-center justify-center md:justify-start md:space-x-3">
                   <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
@@ -101,6 +77,41 @@
                 <div class="flex items-center justify-center md:justify-start md:space-x-3">
                   <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path></svg>
                   <span class="hidden md:inline text-sm">Password Hash</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="category-group px-3 mb-2" data-category="encoding">
+        <button class="category-header w-full flex items-center justify-between px-4 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] hover:text-gray-300 transition-colors group">
+          <span>Encoding</span>
+          <svg class="w-3 h-3 transform transition-transform duration-200 opacity-0 group-hover:opacity-100 md:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+        <div class="category-content">
+          <ul class="space-y-1 mt-1">
+            <li>
+              <a href="#" data-target="base64-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 bg-blue-600/10 text-blue-400 font-medium border border-blue-500/20 shadow-sm">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                  <span class="hidden md:inline text-sm">Base64</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-target="url-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                  <span class="hidden md:inline text-sm">URL Tools</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-target="entities-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                  <span class="hidden md:inline text-sm">Entities</span>
                 </div>
               </a>
             </li>
@@ -175,28 +186,9 @@
         </div>
       </div>
 
-      <div class="category-group px-3 mb-2" data-category="network">
+      <div class="category-group px-3 mb-2" data-category="binary">
         <button class="category-header w-full flex items-center justify-between px-4 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] hover:text-gray-300 transition-colors group">
-          <span>Network</span>
-          <svg class="w-3 h-3 transform transition-transform duration-200 opacity-0 group-hover:opacity-100 md:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-        </button>
-        <div class="category-content">
-          <ul class="space-y-1 mt-1">
-            <li>
-              <a href="#" data-target="cidr-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
-                <div class="flex items-center justify-center md:justify-start md:space-x-3">
-                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
-                  <span class="hidden md:inline text-sm">CIDR Calc</span>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="category-group px-3 mb-2" data-category="lowlevel">
-        <button class="category-header w-full flex items-center justify-between px-4 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] hover:text-gray-300 transition-colors group">
-          <span>Low-Level</span>
+          <span>Binary & Numeric</span>
           <svg class="w-3 h-3 transform transition-transform duration-200 opacity-0 group-hover:opacity-100 md:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
         </button>
         <div class="category-content">
@@ -242,6 +234,41 @@
               </a>
             </li>
             <li>
+              <a href="#" data-target="qformat-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path></svg>
+                  <span class="hidden md:inline text-sm">Q-Format (Fixed)</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-target="binary-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                  <span class="hidden md:inline text-sm">Binary Inspector</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#" data-target="cidr-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
+                <div class="flex items-center justify-center md:justify-start md:space-x-3">
+                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                  <span class="hidden md:inline text-sm">CIDR Calc</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="category-group px-3 mb-2" data-category="embedded">
+        <button class="category-header w-full flex items-center justify-between px-4 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] hover:text-gray-300 transition-colors group">
+          <span>Embedded & Circuits</span>
+          <svg class="w-3 h-3 transform transition-transform duration-200 opacity-0 group-hover:opacity-100 md:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+        <div class="category-content">
+          <ul class="space-y-1 mt-1">
+            <li>
               <a href="#" data-target="resistor-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
                 <div class="flex items-center justify-center md:justify-start md:space-x-3">
                   <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h12"></path></svg>
@@ -266,26 +293,10 @@
               </a>
             </li>
             <li>
-              <a href="#" data-target="qformat-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
-                <div class="flex items-center justify-center md:justify-start md:space-x-3">
-                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path></svg>
-                  <span class="hidden md:inline text-sm">Q-Format (Fixed)</span>
-                </div>
-              </a>
-            </li>
-            <li>
               <a href="#" data-target="cobs-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
                 <div class="flex items-center justify-center md:justify-start md:space-x-3">
                   <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7c-2 0-3 1-3 3zm4 4h8m-8 4h8"></path></svg>
                   <span class="hidden md:inline text-sm">COBS Framing</span>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="#" data-target="binary-tool" class="nav-link block px-4 py-2 rounded-lg transition-all duration-200 text-gray-400 hover:bg-gray-700/50 hover:text-gray-200 font-medium border border-transparent">
-                <div class="flex items-center justify-center md:justify-start md:space-x-3">
-                  <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                  <span class="hidden md:inline text-sm">Binary Inspector</span>
                 </div>
               </a>
             </li>
