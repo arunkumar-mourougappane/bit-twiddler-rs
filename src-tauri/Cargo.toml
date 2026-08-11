@@ -1,6 +1,6 @@
 [package]
 name = "bit-twiddler"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Cross-platform developer toolbox: bit manipulation, hashing, YAML/JSON/SQL, QR, Markdown, cron, and 40+ more tools — Tauri v2, no Node.js"
 authors = ["Arunkumar Mourougappane <amouroug.dev@gmail.com>"]
